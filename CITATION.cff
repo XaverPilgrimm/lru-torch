@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this implementation, please cite the original LRU paper (see preferred-citation) and, optionally, this repository."
+title: "lru-torch: Linear Recurrent Unit in PyTorch"
+authors:
+  - family-names: Pilgrimm
+    given-names: Xaver
+repository-code: "https://github.com/XaverPilgrimm/lru-torch"
+license: MIT
+version: 0.1.0
+preferred-citation:
+  type: conference-paper
+  title: "Resurrecting Recurrent Neural Networks for Long Sequences"
+  authors:
+    - family-names: Orvieto
+      given-names: Antonio
+    - family-names: Smith
+      given-names: Samuel L.
+    - family-names: Gu
+      given-names: Albert
+    - family-names: Fernando
+      given-names: Anushan
+    - family-names: Gulcehre
+      given-names: Caglar
+    - family-names: Pascanu
+      given-names: Razvan
+    - family-names: De
+      given-names: Soham
+  collection-title: "International Conference on Machine Learning (ICML)"
+  year: 2023

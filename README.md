@@ -1,5 +1,7 @@
 # lru-torch
 
+[![tests](https://github.com/XaverPilgrimm/lru-torch/actions/workflows/tests.yml/badge.svg)](https://github.com/XaverPilgrimm/lru-torch/actions/workflows/tests.yml)
+
 A small, dependency-free PyTorch implementation of the **Linear Recurrent Unit**
 (Orvieto et al., 2023, [*Resurrecting Recurrent Neural Networks for Long Sequences*](https://arxiv.org/abs/2303.06349)).
 
@@ -12,9 +14,12 @@ A small, dependency-free PyTorch implementation of the **Linear Recurrent Unit**
 ## Install
 
 ```bash
-uv add git+https://github.com/<user>/lru-torch      # or, for local development:
-uv add --editable ../lru-torch
+uv add git+https://github.com/XaverPilgrimm/lru-torch
+# or
+pip install git+https://github.com/XaverPilgrimm/lru-torch
 ```
+
+Requires Python ≥ 3.10 and PyTorch ≥ 2.1. No other dependencies.
 
 ## Usage
 
@@ -50,6 +55,17 @@ layer = LRU(d_model=128, d_state=256, r_min=0.9, r_max=0.999, bidirectional=True
 y = layer(x, mask)   # (B, T, 128) -> (B, T, 128)
 ```
 
+## Example: adding problem
+
+A classic long-range memory task: sum the two marked values in a long random sequence.
+Baseline (no memory) is MSE ≈ 0.167; the LRU solves it on a CPU in about a minute:
+
+```bash
+python examples/adding_problem.py --seq-len 200 --steps 400
+# ...
+# test mse: 0.0026
+```
+
 ## Design notes
 
 | Topic | Choice |
@@ -76,6 +92,8 @@ full model, uni- and bidirectional, train and eval mode), autocast, optimizer gr
 overfitting sanity check.
 
 ## Citation
+
+Please cite the original paper. GitHub's "Cite this repository" button (from `CITATION.cff`) also offers a citation for this implementation.
 
 ```bibtex
 @inproceedings{orvieto2023resurrecting,

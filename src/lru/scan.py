@@ -18,7 +18,24 @@ try:
 except ImportError:  # older or changed PyTorch versions
     _torch_associative_scan = None
 
-_BACKEND = "torch" if _torch_associative_scan is not None else "native"
+def _combine_for_check(e_i, e_j):
+    return e_j[0] * e_i[0], e_j[0] * e_i[1] + e_j[1]
+
+
+def _torch_scan_works() -> bool:
+    """Older PyTorch versions ship associative_scan with a different API; check once."""
+    if _torch_associative_scan is None:
+        return False
+    try:
+        a = torch.full((1, 4, 1), 0.5 + 0j)
+        b = torch.ones(1, 4, 1, dtype=torch.complex64)
+        h = _torch_associative_scan(_combine_for_check, (a, b), dim=1, combine_mode="generic")[1]
+        return bool(torch.allclose(h[0, :, 0].real, torch.tensor([1.0, 1.5, 1.75, 1.875])))
+    except Exception:
+        return False
+
+
+_BACKEND = "torch" if _torch_scan_works() else "native"
 
 
 def set_backend(name: str) -> None:
